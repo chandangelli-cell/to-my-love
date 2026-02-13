@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>You My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Dancing Script',cursive;}
+body{overflow:hidden;}
+
+.page{
+  position:absolute;
+  width:100vw;
+  height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.active{display:flex;}
+
+button{
+  padding:15px 35px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  font-size:22px;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+/* PAGE 1 */
+#page1{
+  background:linear-gradient(#ffb6c1,#ffc0cb);
+}
+h1{
+  font-family:'Pacifico',cursive;
+  font-size:60px;
+}
+.falling-heart{
+  position:absolute;
+  color:red;
+  animation:fall 6s linear infinite;
+}
+@keyframes fall{
+  0%{top:-10%;opacity:1;}
+  100%{top:110%;opacity:0;}
+}
+
+/* PAGE 2 */
+#page2{
+  background:#ffd1dc;
+}
+.melt-heart{
+  font-size:80px;
+  animation:melt 2s infinite;
+}
+@keyframes melt{
+  0%{transform:scale(1);}
+  50%{transform:scale(0.9) rotate(5deg);}
+}
+
+/* PAGE 3 */
+#page3{
+  background:#fff0f5;
+}
+.rope{
+  width:100%;
+  height:4px;
+  background:brown;
+  position:absolute;
+  top:80px;
+  animation:ropeMove 4s infinite alternate;
+}
+@keyframes ropeMove{
+  from{left:-20px;}
+  to{left:20px;}
+}
+.photos{
+  display:flex;
+  gap:20px;
+  margin-top:120px;
+}
+.card{
+  width:120px;
+  height:160px;
+  background:white;
+  border-radius:10px;
+  box-shadow:0 5px 10px rgba(0,0,0,0.2);
+  text-align:center;
+  cursor:pointer;
+}
+.card img{
+  width:100%;
+  height:120px;
+  border-radius:10px 10px 0 0;
+}
+.card p{font-size:16px;}
+.touch{
+  animation:touch 1s infinite;
+}
+@keyframes touch{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+}
+
+/* PAGE 4 */
+#page4{
+  background:#ffe4e1;
+}
+.box{
+  width:200px;
+  height:150px;
+  background:red;
+  border-radius:10px;
+  cursor:pointer;
+}
+.arrow{
+  font-size:40px;
+  animation:swing 1s infinite alternate;
+}
+@keyframes swing{
+  from{transform:translateY(-10px);}
+  to{transform:translateY(10px);}
+}
+
+/* PAGE 5 */
+#page5{
+  background:#fff;
+}
+.open-box{
+  animation:open 1s forwards;
+}
+@keyframes open{
+  to{height:80px;}
+}
+.ring{
+  font-size:80px;
+  cursor:pointer;
+}
+
+/* PAGE 6 */
+#page6{
+  background:#ffe6ea;
+}
+.final-text{
+  font-family:'Great Vibes',cursive;
+  font-size:50px;
+}
+.ring-up{
+  animation:ringUp 2s forwards;
+}
+@keyframes ringUp{
+  from{transform:translateY(100px);}
+  to{transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <h1>You My Love ❤️</h1>
+  <div style="font-size:40px;">❤️</div>
+  <button onclick="next(2)">Press Me</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <div class="melt-heart">💖💞😍</div>
+  <button onclick="next(3)">Press here to get more surprise</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <div class="rope"></div>
+  <div class="photos">
+    <div class="card"><img src="phoths/img1.jpeg"><p>Smile 💕</p></div>
+    <div class="card"><img src="phoths/img2.jpeg"><p>Moments 💖</p></div>
+    <div class="card"><img src="phoths/img3.jpeg"><p>Love 😍</p></div>
+    <div class="card"><img src="phoths/img4.jpeg"><p>Forever ❤️</p></div>
+    <div class="card touch" onclick="next(4)">
+      
+      <img src="phoths/img5.jpeg">
+      <p>Touch here to final surprise</p>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+  <div class="box" onclick="next(5)"></div>
+  <div class="arrow">⬆️⬇️</div>
+  <p>Touch the box</p>
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="page">
+  <div class="box open-box"></div>
+  <div class="ring" onclick="next(6)">💍</div>
+</div>
+
+<!-- PAGE 6 -->
+<div id="page6" class="page">
+  <div class="ring ring-up">💍</div>
+  <div class="final-text">Will you marry me..? ❤️</div>
+</div>
+
+<script>
+function next(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+}
+
+// Falling hearts
+for(let i=0;i<20;i++){
+  let h=document.createElement("div");
+  h.innerHTML="❤️";
+  h.className="falling-heart";
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDuration=(Math.random()*3+3)+"s";
+  document.body.appendChild(h);
+}
+
+
+</script>
+
+
+</body>
+</html>
